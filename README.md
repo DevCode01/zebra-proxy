@@ -1,17 +1,39 @@
 # Zebra Proxy
 
-**CLI** · **Rust**
+**Rust** · **v0.1.0**
 
-_Quick project scaffolding from the command line_
+_Word-count CLI: lines, words and bytes from a file or stdin_
 
-## Usage
+---
+
+## Features
+
+- Counts lines, words and bytes (wc-style)
+- Reads from a file argument or stdin
+- Zero external dependencies
+
+## Installation
 
 ```bash
 git clone https://github.com/DevCode01/zebra-proxy.git
 cd zebra-proxy
 ```
 
-## About
+## Usage
 
-Part of the **Daily Random Project** series.
-*Generated on 2026-07-21*
+```bash
+cargo run -- README.md
+# or via stdin:
+printf 'hello world\n' | cargo run
+```
+
+## Development
+
+```bash
+cargo build
+cargo test
+```
+
+## License
+
+MIT

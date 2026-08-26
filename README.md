@@ -43,7 +43,7 @@ the filename or `(stdin)`.
 
 ```bash
 $ cargo run -- README.md
-      62      302     1912 README.md
+      51      147      913 README.md
 ```
 
 ## License

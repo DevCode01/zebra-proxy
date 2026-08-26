@@ -10,13 +10,14 @@ _Word-count CLI: lines, words and bytes from a file or stdin_
 
 - Counts lines, words and bytes (wc-style)
 - Reads from a file argument or stdin
-- Zero external dependencies
+- Pure standard library, no external crates
 
 ## Installation
 
 ```bash
 git clone https://github.com/DevCode01/zebra-proxy.git
 cd zebra-proxy
+cargo build --release
 ```
 
 ## Usage
@@ -27,11 +28,22 @@ cargo run -- README.md
 printf 'hello world\n' | cargo run
 ```
 
-## Development
+## How it works
+
+Reads the whole input into memory (from the file argument or stdin), then
+splits it into lines and whitespace-delimited words. The three counts are
+printed right-aligned in the classic `wc` format, with the source labeled as
+the filename or `(stdin)`.
+
+## Options
+
+- `file` - path to the file to count (reads stdin if omitted)
+
+## Example
 
 ```bash
-cargo build
-cargo test
+$ cargo run -- README.md
+      62      302     1912 README.md
 ```
 
 ## License
